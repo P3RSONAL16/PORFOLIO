@@ -1,0 +1,1162 @@
+@import url('./fonts.css');
+
+/* la barra de desplazamiento */
+::-webkit-scrollbar {
+    width:12px; 
+    
+}
+/* "track" de la barra (el area de fondo) */
+::-webkit-scrollbar-track {
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+/* "thumb" de la barra (la parte que se mueve) */
+::-webkit-scrollbar-thumb {
+    background-color: #757575;
+    border-radius: 10px; 
+    border: 3px solid #f1f1f1; 
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #000;
+}
+
+/* ---------------- ESTILOS GLOBALES ---------------- */
+html, body {
+    margin: 0;
+    padding: 0; 
+}
+
+body {
+    background-color: #000;
+    background-image: url(./img/DESIGNSYNDROME-PAPERCUT-TEXTURE---TRANSPARENT20.png);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    /* background-position-y: 50%; */
+    background-attachment: fixed;
+}
+
+
+/* ----------------------------------------------------- */
+/* Estilos de enlaces y listas */
+a, li {
+    color: #fff;
+}
+
+/* BOTON DARK-MODE / WHITE-MODE / PURPLE-MODE */
+.colorModeButton {
+    display: flex;
+    justify-content: top;
+    padding: 10px 10px;
+    cursor: pointer;
+    border: 1px solid black;
+    border-radius: 50px;
+    transition: transform 0.5s;
+}
+
+.colorModeButton:hover {
+    transform: translateX(0) scale(1.1);
+}
+
+/* ---------------- MODE STYLES ---------------- */
+/* Dark Mode -----------------------------*/
+.black-mode .project-container a {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+.black-mode .project-container a:before {
+    color: #fff;
+    -webkit-text-stroke: 0 rgb(0, 0, 0);
+}
+
+.black-mode .social-media span, .black-mode .social-icon {
+    filter: invert(1);
+}
+
+
+/* White Mode -----------------------------*/
+body.white-mode {
+    background: url("./img/Background\ UI_Canvas_White.png");
+}
+
+body.white-mode a, body.white-mode li, .white-mode .copyright p {
+    color: #000;
+}
+
+.white-mode .navbar ul li a:hover, .white-mode .logo:hover{
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+}
+
+.white-mode .project-container a {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+}
+
+.white-mode .project-container a:hover {
+    color: #000;
+}
+
+.white-mode .project-container a:before{
+    color: #000;
+    -webkit-text-stroke: 0 rgb(0, 0, 0);
+}
+
+.white-mode .project-container a:after {
+    background-color: #000;
+}
+
+/* STYLES ABOUT WHITE */
+.white-mode .aboutScreen{
+    background: rgba(255, 255, 255, 0.705);
+}
+
+.white-mode .aboutScreen .content h2,.white-mode .aboutScreen .content p {
+    color: #000;
+}
+
+.white-mode .graffitys img{
+    filter: invert(0) ;
+}
+
+.white-mode .hobbie-container a:hover {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+}
+
+/* STYLES CONTACT WHITE */
+.white-mode .contactScreen{
+    background: rgba(255, 255, 255, 0.705);
+}
+
+.white-mode .contactScreen .contact-content p {
+    color: #000;
+}
+
+.white-mode .title-Contact {
+    color: #000;
+}
+
+.white-mode input {
+    border: 1px solid #0000003f;
+}
+
+.white-mode textarea {
+    border: 1px solid #0000003f;
+}
+
+.white-mode .buttonSubmit {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+}
+
+.white-mode .buttonSubmit:hover {
+    color: #000;
+}
+
+/* Purple Mode -----------------------------*/
+body.purple-mode {
+    transition: background 2s forwards;
+    /* background: rgb(111,1,255); */
+    background: linear-gradient(0deg, rgb(90, 1, 255) 0%, rgba(72,1,255,1) 50%);
+}
+
+body.purple-mode a, body.purple-mode li{
+    color: #000;
+}
+
+.purple-mode .navbar ul li a, .purple-mode .navbar .logo {
+    color: #fff;
+}
+
+.purple-mode .navbar ul li a:hover, .purple-mode .logo:hover{
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+}
+
+.purple-mode .project-container a:hover {
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(0, 0, 0);
+}
+
+.purple-mode .project-container a::before{
+    color: #000;
+    -webkit-text-stroke: 0 rgb(0, 0, 0);
+}
+
+.purple-mode .project-container a:after {
+    background-color: #000;
+}
+
+.purple-mode .contact li, .purple-mode .links a, .purple-mode .copyright p, .purple-mode footer .logo{
+    color: #fff;
+}
+
+.purple-mode .social-media span, .purple-mode .social-icon {
+    filter: invert(1);
+}
+
+/* STYLES ABOUT PURPLE */
+.purple-mode .aboutScreen{
+    background: rgba(111, 1, 255, 0.623);
+}
+
+.purple-mode .hobbie-container a{
+    color: transparent;
+}
+
+/* STYLES CONTACT PURPLE */
+.purple-mode .contactScreen{
+    background: rgba(111, 1, 255, 0.623);
+}
+
+
+/* -----------------------HEADER------------------------ */
+@keyframes dropdownAnimation {
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+    100% {
+        height: 80px;
+        opacity: 1;
+    }
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    transition: transform 0.5s ease-in-out;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.226);
+    backdrop-filter: blur(2px);
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.4);
+    animation: dropdownAnimation 1s forwards;
+}
+
+header .navbar ul {
+    display: flex;
+    list-style: none;
+}
+header .navbar ul li {
+    margin: 10px 20px;
+    transition: transform 0.3s ease-in-out;
+}
+
+header .navbar ul li:hover {
+    transform:translateX(-5px)  scaleX(1.1);
+}
+
+header .navbar ul li a {
+    align-items: center;
+    font-family: 'Druk Wide Bold';
+    font-size: 1em;
+    text-decoration: none;
+}
+
+header .navbar ul li a:hover{
+    transition-duration: 0.2s; 
+    color: transparent; 
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+
+
+/* LOGO */
+.logo {
+    /* font-family: 'Druk Wide Bold'; */
+    font-family: 'STRRETCH SANS';
+    text-decoration: none;
+    font-size: 3rem; 
+    margin: 0 20px;
+}
+
+.logo:hover {
+    cursor: pointer;
+    transition-duration: 0.3s; 
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+/* ----- SOCIAL MEDIA---- */
+.social-media {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    left: 280px;
+}
+
+#iconButton {
+    cursor: pointer;
+    user-select: none;
+}
+
+.social-icon {
+    margin: 10px;
+    padding-top: 2px;
+    transform: translateX(-50px) scaleX(0.01);
+    transition: opacity 1s ease, transform 0.8s ease;
+    opacity: 0;
+}
+
+.social-media a {
+    pointer-events: none;
+    visibility: hidden; 
+}
+
+.social-media.active .social-icon {
+    transform: translateX(0) scaleX(1);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* -----------------------MAIN------------------------ */
+/* Overlay para impedir errores en la animacion */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0);
+    z-index: 999; 
+    pointer-events: all; /* Bloquea la interacción */
+    visibility: visible; 
+    opacity: 1;
+}
+
+/* Overlay invisible cuando la animación termina */
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Perspectiva global */
+.viewport-perspective {
+    width: 100vw;
+    height: 100vh;
+    /* perspective: 6000px; */
+    perspective: 2000px;
+    perspective-origin: center;
+    
+    /* !!!! Creamos otro scroll */
+    overflow: scroll; 
+    /* Ocultamos el scroll horizontal */
+    overflow-x: hidden;
+    /* scroll-behavior: smooth; */
+    /* -------------------- */
+
+}
+
+
+
+main {
+    width: 100%;
+    display: flex; 
+    align-items: center;
+    justify-content: flex-end;
+    transform-style: preserve-3d;
+}
+
+main .all-projects {
+    margin-top: 200px;
+    list-style: none;
+    text-align: right;
+    transform-style: preserve-3d;
+    
+}
+
+/* CADA PROYECTO INDIVIDUAL */
+/* Rotacion 3D */
+main .project {
+    /* transform-origin: right center; */
+    /* transform: rotateY(-45deg) translateZ(0) translateX(-30px);  */
+    transform: rotateY(-45deg) translateZ(0) translateX(-60px); 
+    transition: transform 0.5s ease;
+}
+
+
+/* Animacion al mostrar los projectos*/
+@keyframes projectTextAnimation {
+    0% {
+        transform: translateY(1000px) rotateY(100deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) rotateY(0); 
+        opacity: 1;
+    }
+}
+
+main .project-container {
+    animation: projectTextAnimation 2s ease forwards;
+}
+
+main .project-container a {
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Druk Wide Bold';
+    /* font-size: 10rem; */
+    font-size: 7rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1em;
+    transition: color .5s;
+    z-index: 2;
+}
+
+main .project-container a:before {
+    content: attr(data-info);
+    position: absolute;
+    top: 70px;
+    left: -250px;
+    width: 200px;
+    text-align: right;
+    font-size: 1rem;
+    line-height: 1em;
+    font-family: 'Akzidenz Grotesk Black';
+}
+
+main .project-container a:after {
+    content: "";
+    position: absolute;
+    top: 70px;
+    left: -50px;
+    width: 2px;
+    height: 0.85em;
+    background-color: #fff;
+    transform: rotate(25deg);
+}
+
+
+main .project-container a:hover {
+    color: #fff;
+}
+
+main .project:hover {
+    transform: rotateY(-35deg) translateZ(50px)scale(1.05);
+}
+
+
+/* -------------------------------------- */
+/* PENSAR SI PONER O NO(IMAGEN DEL PROYECTO) */
+main .project-container .img-preview{
+    position: absolute;
+    top: -50px;
+    right: 200px;
+    width: 40%;
+    height: auto;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none; /* Evita que interfiera con el hover */
+    transition: opacity 0.5s ease, transform 0.5s ease; /* Transición suave */
+    transform: scale(0.95); /* Escala inicial para efecto */
+
+    /* Para poner un degradado circular transparente */
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0) 100%);
+}
+
+main .project:hover .img-preview {
+    opacity: 1; 
+    transform: scale(1.5); 
+}
+
+
+/* ------------------------------------------------------ */
+/* ------------------------FOOTER------------------------ */
+/* ------------------------------------------------------ */
+@keyframes footerAnimation {
+    0% {
+        transform: translateY(100px) scaleY(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scaleY(1); 
+        opacity: 1;
+    }
+}
+
+footer {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    max-height: 100vh; 
+    /* overflow: hidden; */
+    transition: transform 1s ease-in-out;
+}
+
+footer .logo {
+    position: absolute;
+    left: 2%;
+    top: -50%;
+    font-family: 'STRRETCH SANS';
+    text-decoration: none;
+    font-size: 2.7rem;
+    opacity: 0;
+    animation: footerAnimation 1s ease-in-out 2.2s forwards;
+}
+
+footer .info {
+    font-size: 14px;
+    width: 100vw;
+    padding: 20px 60px;
+    transition: opacity .2s ease-in-out;
+    opacity: 0;
+    animation: footerAnimation 1s ease-in-out 1.5s forwards;
+}
+
+footer .left, .contact {
+    display: flex;
+}
+
+footer .contact ul{
+   list-style: none; 
+   padding: 0;
+   margin-right: 40px;
+}
+
+footer .contact li {
+    font-family: 'Akzidenz Grotesk Black';
+    margin-bottom: 20px;
+}
+
+footer .links ul{
+    list-style: none; 
+    padding: 0;
+}
+ 
+footer .links li {
+     font-family: 'Akzidenz Grotesk Black';
+     margin-bottom: 10px;
+     transition: transform 0.3s ease-in-out;
+}
+
+footer .links li:hover{
+    transform:translateX(-5px)  scaleX(1.1);
+}
+
+footer .links li a{
+    text-decoration: none;
+}
+
+footer .copyright p{
+    margin: 0;
+    font-family: 'Akzidenz Grotesk Black';
+    font-size: 12px;
+    color: #ffffff60;
+}
+
+
+
+
+/*  CARGAR LA PAGINA DESDE EL MISMO INDEX.HTML */
+/* ---------------------ABOUT------------------*/
+
+/* Estilo para el fondo semitransparente */
+.aboutScreen {
+    position: fixed;
+    display: none;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.925);
+    z-index: 100;
+}
+
+/* Boton de cerrar */
+.close {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #aaa;
+    margin: 50px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+}
+
+.close:hover, .close:focus {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+@keyframes WindowsAppear {
+    0%{
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    20%{
+        transform: translateY(-50px);
+    }
+    40%{ 
+        transform: translateY(100px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Contenido del "ABOUT" */
+.about-content {
+    padding: 20px;
+    opacity: 0;
+    animation: WindowsAppear 1s ease 0.8s forwards; 
+}
+
+.content {
+    /* PERSAR COMO PONER EL CONTENIDO */
+    display: flex;
+    /* width: 50%; */
+    margin-top: 30vh;
+    padding: 0 50px;
+    gap: 10%;
+}
+
+.text-about {
+    perspective: 1200px;
+    width: 60%;
+}
+
+.text-about-web {
+    margin-bottom: 100px;
+}
+
+.text-about-hobbie{
+    margin: 50px 0;
+}
+
+.hobbie-container {
+    width: 28%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    transform-origin: left center;
+    /* PROBAR EN OTRAS PANTALLAS */
+    transform: rotateY(15deg) translateX(20px); 
+    transition: transform 0.5s ease;
+}
+
+.hobbie-container a {
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Druk Wide Bold';
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    line-height: 1.1em;
+    transition: color .5s;
+    z-index: 2;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+.hobbie-container a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.hobbie-container:hover {
+    transform: rotateY(-2deg)scale(1.02);
+    transition: transform 1s ease;
+}
+
+.about-content h2 {
+    font-family: 'Akzidenz Grotesk Black';
+    color: #fff;
+    font-size: 1.8em;
+}
+
+.about-content p {
+    font-family: 'Akzidenz Grotesk Black';
+    color: #fff;
+    font-size: 1.2em;
+}
+
+.img-about-me {
+    width: 50%;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.img-container {
+    position: relative;
+    width: 70%;
+    border-radius: 50%;
+}
+
+.img-container img {
+    display: block;
+    width: 100%;
+    border-radius: 50%;
+    transition: opacity 0.3s ease;
+}
+
+.img-container .qr-code {
+    filter: invert();
+    border-radius: 10%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%; 
+    opacity: 0; 
+    transition: opacity 0.3s ease, width 1s ease;
+}
+
+.img-container:hover img {
+    opacity: 0.5;
+}
+
+.img-container:hover .qr-code {
+    opacity: 1; 
+    width: 50%; 
+    transition: opacity 1s ease, width 0.5s ease;
+    z-index: 11;
+}
+
+/* Estilo de graffitis */
+.graffitys img {
+    position: absolute;
+    filter: invert();
+    z-index: 10;
+}
+
+/* Doodle-line específico */
+.graffitys .doodle-line {
+    width: 70%; /* Control de tamaño individual */
+    left: -30%;
+    top: -5%;
+    transform: rotate(-160deg);
+}
+
+/* Doodle-stroke específico */
+.graffitys .doodle-stroke {
+    width: 70%; /* Control de tamaño individual */
+    left: 14.29%;
+    top: 80%;
+    transform: rotate(-5deg);
+}
+
+/* -------------------------------------------------------- */
+/* -------------------------CONTACT------------------------ */
+/* -------------------------------------------------------- */
+.contactScreen {
+    position: fixed;
+    display: none;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.925);
+    z-index: 100;
+}
+
+/* Boton de cerrar */
+.close1 {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #aaa;
+    margin: 50px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+}
+
+.close1:hover, .close1:focus {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.contact-content {
+    padding: 20px;
+    margin: 200px 50px;
+    animation: TextAnimation 2s ease;
+}
+
+.title-Contact {
+    font-size: 700%;
+    margin: 30px;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+    font-family: 'Druk Wide Bold';
+    z-index: 10;
+}
+
+/* PENSAR SI PONER O NO */
+.title-Contact:hover {
+    color: #fff;
+    transition: 300ms;
+}
+
+.contact-description {
+    font-family: 'Akzidenz Grotesk Black';
+    color: #fff;
+    font-size: 1em;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+input {
+    background: transparent;
+    resize: none;
+    color: #fff;
+    box-shadow: none;
+    padding: 24px 200px 24px 10px;
+    border: 1px solid #ffffff3f;
+    font-family: 'Druk Wide Bold';
+    border-radius: 5px;
+}
+
+textarea {
+    background: transparent;
+    resize: none;
+    color: #fff;
+    box-shadow: none;
+    padding: 24px 200px 24px 10px;
+    border: 1px solid #ffffff3f;
+    font-family: 'Druk Wide Bold';
+    border-radius: 5px;
+}
+
+.buttonSubmit {
+    background-color: transparent;
+    font-family: 'Druk Wide Bold';
+    font-size: 1.5em;
+    letter-spacing: 0.1em;
+    border: none;
+    cursor: pointer;
+    color: transparent;
+    -webkit-text-stroke: 0.5px rgb(255, 255, 255);
+}
+
+.buttonSubmit:hover {
+    color: #fff;
+    transition: 200ms;
+}
+
+/* -------------------------------------------------------- */
+/* ------------------------PROYECTS------------------------ */
+/* -------------------------------------------------------- */
+
+/* Animacion al mostrar El texto*/
+@keyframes TextAnimation {
+    0% {
+        transform: translateX(1000px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0) ; 
+        opacity: 1;
+    }
+}
+
+/* Animacion al mostrar El contenido*/
+@keyframes ContentOpacity {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0.5;
+    }
+}
+
+.back-content {
+    position: relative;
+    padding: 40px 80px;
+    display: flex;
+    justify-content: end;
+}
+
+.circle {
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background-color: transparent;
+    transition: transform 0.5s ease;
+}
+
+.circle:hover {
+    transform: scale(1.1);
+}
+
+.arrow_return {
+    user-select: none;
+    width: 30px;
+    filter: invert();
+}
+.project-Content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    transform-style: preserve-3d;
+}
+
+.mainBanner {
+    position: relative;
+    width: 100%;
+    margin-top: 120px;
+    margin-bottom: 40px;
+}
+
+.mainBannerImg {
+    width: 100%;
+    animation: ContentOpacity 4s ease forwards;
+}
+
+
+.projectTitle {
+    /* ------Posible stilos------- */
+    width: 100%;
+    font-size: 900%;
+    top: 10px;
+    /* ------Posible stilos------- */
+    position: absolute;
+    margin: 50px;
+    /* top: -120px; */
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+    font-family: 'Druk Wide Bold';
+    z-index: 10;
+    animation: TextAnimation 2s ease;
+    transition: 1s;
+}
+
+.button-scroll {
+    position: relative;
+    padding-top: 70px;
+    padding-bottom: 60px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    animation: ContentAnimation 4s ease forwards;
+}
+
+.arrow_down {
+    user-select: none;
+    position: absolute;
+    right: -15px;
+    top: -15px;
+    width: 30px;
+    filter: invert();
+    
+}
+
+/* --- */
+.proyect-preview {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: ContentAnimation 4s ease forwards;
+}
+
+.title-description {
+    font-family: 'Druk Wide Bold';
+    color: #fff;
+    font-size: 30px;
+    line-height: 1.5em;
+}
+
+.projectPreviewImg {
+    width: 70%;
+    margin: 20px 0;
+}
+
+.text {
+    font-family: 'Druk Wide Bold';
+    color: #fff;
+    font-size: 30px;
+}
+
+.text-p {
+    width: 70%;
+    font-family: 'Akzidenz Grotesk Black';
+    color: #fff;
+    font-size: 20px;
+    letter-spacing: 0.1;
+}
+
+.next-Project-container {
+    margin: 100px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    text-align: end;
+    transform-origin: right center;
+    /* transform: rotateY(-35deg) translateZ(0) translateX(300px); */
+    /* PROBAR EN OTRAS PANTALLAS */
+    transform: rotateY(-35deg) translateZ(0) translateX(50%);
+    transition: transform 0.5s ease;
+}
+
+.next-Project {
+    font-family: 'Druk Wide Bold';
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.project-Content a {
+    position: relative;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Druk Wide Bold';
+    font-size: 6rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1em;
+    transition: color .5s;
+    z-index: 2;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
+}
+
+.project-Content a:hover {
+    color: #fff;
+}
+
+.next-Project-container:hover {
+    transform: rotateY(-25deg) translateZ(50px)scale(1.05) translateX(300px);
+}
+
+/* icono externo */
+.link-external {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.link-external a {
+    margin: 0 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.preview-text {
+    color: #fff;
+    font-family: 'Druk Wide Bold';
+    font-size: 1.4rem;
+    letter-spacing: 0.02;
+}
+
+.icon-external {
+    margin: 0 10px;
+    user-select: none;
+    width: 30px;
+    filter: invert();
+}
+
+/* -------------------------------------------------------- */
+/* -----------------------3D GALLERY----------------------- */
+/* -------------------------------------------------------- */
+@keyframes content3DAnimation {
+    0% {
+        transform: translateY(1000px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0) ; 
+        opacity: 1;
+    }
+}
+
+.mainBanner3D {
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.title-description {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.project-preview {
+    width: 80%;
+    margin-top: 400px;
+    /* animation: content3DAnimation 2s ease; */
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.opinion {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 30px;
+}
+
+/* REEMPLAZAR Y PROBAR */
+
+/* .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.gallery-item {
+    display: inline-block;
+    overflow: hidden;
+    position: relative;
+    border-radius: 10px;
+}
+
+.gallery-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+} */

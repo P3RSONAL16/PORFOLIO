@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.A.J - Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- LINKS ICONS GOOGLE -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=keyboard_return" />
+</head>
+
+<body>
+    <!-- ----HEADER--- -->
+    <header>
+        <div class="back-content">
+            <button class="circle">
+                <a href="./index.html"><img class="arrow_return" src="./img/icons/Arrow_return.svg"></a>
+            </button>
+        </div>
+    </header>
+
+    <!-- ---------MAIN CONTENT---------- -->
+    <!-- Para evitar errores en la animacion -->
+    <div class="overlay"></div>
+
+    <div class="viewport-perspective">
+        <main class="project-Content">
+
+            <div class="mainBanner">
+                <h1 class="projectTitle">SIGNAL</h1>
+                <img class="mainBannerImg" src="./img/SIGNAL/Signal-PREVIEW2.png">
+
+                <div class="button-scroll">
+                    <button class="circle">
+                        <a href="#section-proyect-preview"><img class="arrow_down" src="./img/icons/arrow_down.svg"></a>
+                    </button>
+                </div>
+                
+            </div>
+            <!-- Previsualizacion del proyecto -->
+            <div class="proyect-preview" id="section-proyect-preview">
+                <h3 class="title-description">SIGNAL: terminal de comandos web</h3>
+
+                <p class="text-p">Esta interfaz de comandos web personalizado esta creada para intentar replicar una terminal con funciones propias como visualizar videos, imagenes, para poder conectarse a la camara etc. Aun esta en desarrollo</p>
+                <img class="projectPreviewImg" src="./img/SIGNAL/Captura de pantalla 2025-01-27 221032.png">
+                <img class="projectPreviewImg" src="./img/SIGNAL/Captura de pantalla 2025-01-27 221127.png">
+
+                <h2 class="text">Web Desing</h2>
+                <p class="text">Tecnologias utilizadas: HTML, CSS, JAVASCRIPT, PHOTOSHOP</p>
+
+
+                <!-- enlace a git hub para previsualizar el proyecto -->
+                 <div class="link-external">
+                    <p class="preview-text">previsualizar</p>
+                    <a href="#"><img class="icon-external" src="./img/icons/icon-external.svg"></a>
+                 </div>
+
+          
+            </div>
+
+            <div class="next-Project-container">
+                <h2 class="next-Project">proximo proyecto</h2>
+                <a href="./neural_Network.html" data-info="2024" id="link_page">Neural <br> Network</a>
+            </div>
+
+        </main>
+    </div>
+
+
+    <!-- Contenedor del "ABOUT" -->
+    <div id="screen" class="aboutScreen">
+        <span class="close">&times;</span>
+
+        <section class="about-content">
+            <div class="content">
+                <div class="text-about">
+
+                    <div class="text-about-web">
+                        <h2>Apasionado por el diseño y la creatividad digital. Me encanta dar vida a las ideas a través de interfaces atractivas, animaciones dinámicas y combinando elementos 3D.</h2>
+                        <p>Ofrecer experiencias de usuario front-end altamente ejecutadas prestando especial atención a los detalles del diseño, la optimización y el rendimiento.</p>
+                    </div>
+
+                    <div class="text-about-hobbie">
+                        <h2>Disfruto modelar en 3D como hobby, principalmente usando Blender. </h2>
+                        <p>Llevo unos 6 años usando blender desde 2019 haciendo projectos personales y aprendiendo de manera autodidacta.
+                            Me especializo en enviromentArt, y tengo un interés particular en la animación y los renders realistas."</p>
+                    </div>
+                    <div class="hobbie-container">
+                        <a href="./3D_gallery.html">3D GALLERY</a>
+                    </div>
+                </div>
+    
+                <div class="img-about-me">
+                    <div class="graffitys">
+                        <img class="doodle-line" src="./img/design-syndrome-doodle-line-1-.png">
+                        <!-- <img class="cross" src="./img/design-syndrome-doodle-line-1-.png"> -->
+                        <img class="doodle-stroke" src="./img/design-syndrome-doodle-stroke-30.png">
+                    </div>
+                    
+                    <div class="img-container">
+                        <img src="./img/YO1.png">
+                        <img class="qr-code" src="./img/Code_QR.png">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Contenedor del "CONTACT" -->
+    <div id="screen1" class="contactScreen">
+        <span class="close1">&times;</span>
+
+        <section class="contact-content">
+            
+                <h1 class="title-Contact">Contacto</h1>
+                <p class="contact-description">Ponte en contacto conmigo o envíame un correo electrónico directamente a m2000mariojr@gmail.com</p>
+                <form class="contact-form" action="/enviar_formulario" method="POST">
+                    
+                    <div class="form-group">
+                        <input type="text" id="nombre" name="nombre" placeholder="Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="mensaje" name="mensaje" placeholder="Message" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button class="buttonSubmit" type="submit">Enviar</button>
+                    </div>
+                </form>
+    
+        </section>
+
+    </div>
+
+    <!-- --------------FOOTER----------------- -->
+    <footer>
+        <a id="logoHeight" class="logo" href="./index.html">Mario <br>A.J.</a>
+
+        <div class="info">
+            <div class="left">
+                <div class="contact">
+                    <ul>
+                        <li>Web Developer</li>
+                        <li>3D Artist - Autodidact</li>
+                    </ul>
+                    <ul>
+                        <li>España, Andalucía</li>
+                        <li>m2000mariojr@gmail.com</li>
+                    </ul>
+                </div>
+
+                <div class="links">
+                    <nav>
+                        <ul>
+                            <li><a href="#" class="aboutLink">01 about</a></li>
+                            <li><a href="#" class="contactLink">02 contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Copyright © 2024 M.A.J All rights reserved.</p>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- --------- SCRIPTS ---------- -->
+    <script src="./scripts/colorMode.js"></script>
+    <script src="./scripts/overlayHandler.js"></script>
+    <script src="./scripts/header_off_on.js"></script>
+    <script src="./scripts/social_media.js"></script>
+
+    <!-- LINKS A OTRAS PAGINAS -->
+    <script src="./scripts/about.js"></script>
+    <script src="./scripts/contact.js"></script>
+</body>
+</html>

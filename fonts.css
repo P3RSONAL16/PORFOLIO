@@ -1,0 +1,69 @@
+/* fuentes personalizadas */
+
+/* Druk Wide Bold */
+@font-face {
+    font-family: 'Druk Wide Bold';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/Druk_Collection/Druk_Wide_Family/DrukWide-Super-Trial.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Druk Medium */
+@font-face {
+    font-family: 'Druk Medium';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/Druk_Collection/Druk_Family/Druk-Medium-Trial.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Akzidenz-grotesk-black */
+@font-face {
+    font-family: 'Akzidenz Grotesk Black';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/akzidenzgrotesk/Akzidenz-grotesk-black.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Akzidenz-grotesk-black */
+@font-face {
+    font-family: 'Akzidenz Grotesk Light';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/akzidenz/Akzidenz-grotesk-light.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* STRRETCH SANS  */
+@font-face {
+    font-family: 'STRRETCH SANS';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/strretch-sans-free/STRRETCH\ SANS\ FREE.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/* -------------------- */
+/* BOOMBIE  */
+@font-face {
+    font-family: 'BOOMBIE';
+    src: url('') format('otf'),
+         url('') format('woff'),
+         url('') format('woff2'),
+         url('./fonts/boombie/Boombie-BF6768e3b29372a.otf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
